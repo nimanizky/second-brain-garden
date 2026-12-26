@@ -10,14 +10,14 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 2. Each H1 begins with M (calendar month), W (seven-day week within the month), and D (day of month), followed by the concept title. Entries below were added in 2026; dates record knowledge capture, not certified mastery.
 3. Related concepts use intra-note Obsidian links. Examples are fictional and intended to explain the technical reasoning.
 
-# M12 W2 D13 - Domain-Driven Design: Strategic Design
+# M12W2D13 - Domain-Driven Design: Strategic Design
 
 1. **Mental model:** Decide what gives the business an edge, agree on what words mean, give each model a boundary, then make the relationships between those models explicit.
 
-2. [Analyzing business domains](#m12-w2-d13---analyzing-business-domains)
-3. [Ubiquitous language](#m12-w2-d13---ubiquitous-language)
-4. [Bounded contexts](#m12-w2-d13---bounded-contexts)
-5. [Context mapping](#m12-w2-d13---context-mapping)
+2. [Analyzing business domains](#m12w2d13---analyzing-business-domains)
+3. [Ubiquitous language](#m12w2d13---ubiquitous-language)
+4. [Bounded contexts](#m12w2d13---bounded-contexts)
+5. [Context mapping](#m12w2d13---context-mapping)
 
 ## One QRIS payment, four lenses
 
@@ -30,12 +30,12 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 
 ## Related knowledge
 
-1. [[#M12 W2 D13 - Analyzing business domains|Analyzing business domains]]
-2. [[#M12 W2 D13 - Ubiquitous language|Ubiquitous language]]
-3. [[#M12 W2 D13 - Bounded contexts|Bounded contexts]]
-4. [[#M12 W2 D13 - Context mapping|Context mapping]]
+1. [[#M12W2D13 - Analyzing business domains|Analyzing business domains]]
+2. [[#M12W2D13 - Ubiquitous language|Ubiquitous language]]
+3. [[#M12W2D13 - Bounded contexts|Bounded contexts]]
+4. [[#M12W2D13 - Context mapping|Context mapping]]
 
-# M12 W2 D13 - Analyzing business domains
+# M12W2D13 - Analyzing business domains
 
 #ddd/subdomains
 
@@ -69,10 +69,10 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 
 ## Related knowledge
 
-1. [[#M12 W2 D13 - Bounded contexts|Bounded contexts]]
-2. [[#M12 W2 D13 - Domain-Driven Design: Strategic Design|Domain-Driven Design: Strategic Design]]
+1. [[#M12W2D13 - Bounded contexts|Bounded contexts]]
+2. [[#M12W2D13 - Domain-Driven Design: Strategic Design|Domain-Driven Design: Strategic Design]]
 
-# M12 W2 D13 - Ubiquitous language
+# M12W2D13 - Ubiquitous language
 
 #ddd/ubiquitous-language #payments
 
@@ -111,10 +111,10 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 
 ## Related knowledge
 
-1. [[#M12 W2 D13 - Bounded contexts|Bounded contexts]]
-2. [[#M12 W2 D13 - Context mapping|Context mapping]]
+1. [[#M12W2D13 - Bounded contexts|Bounded contexts]]
+2. [[#M12W2D13 - Context mapping|Context mapping]]
 
-# M12 W2 D13 - Bounded contexts
+# M12W2D13 - Bounded contexts
 
 #ddd/bounded-contexts
 
@@ -150,11 +150,11 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 
 ## Related knowledge
 
-1. [[#M12 W2 D13 - Ubiquitous language|Ubiquitous language]]
-2. [[#M12 W2 D13 - Context mapping|Context mapping]]
-3. [[#M12 W4 D26 - Database transactions and conditional debit|Database transactions and conditional debit]]
+1. [[#M12W2D13 - Ubiquitous language|Ubiquitous language]]
+2. [[#M12W2D13 - Context mapping|Context mapping]]
+3. [[#M12W4D26 - Database transactions and conditional debit|Database transactions and conditional debit]]
 
-# M12 W2 D13 - Context mapping
+# M12W2D13 - Context mapping
 
 #ddd/context-mapping
 
@@ -193,10 +193,10 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 
 ## Related knowledge
 
-1. [[#M12 W2 D13 - Bounded contexts|Bounded contexts]]
-2. [[#M12 W4 D26 - Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
+1. [[#M12W2D13 - Bounded contexts|Bounded contexts]]
+2. [[#M12W4D26 - Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
 
-# M12 W2 D13 - Backpressure
+# M12W2D13 - Backpressure
 
 **Updated:** 2026-12-26
 
@@ -210,11 +210,11 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 
 ## Related knowledge
 
-1. [[#M12 W4 D26 - Downstream saturation|Downstream saturation]]
-2. [[#M12 W4 D26 - Rate limiting and admission control|Rate limiting and admission control]]
-3. [[#M12 W4 D26 - Retry amplification|Retry amplification]]
+1. [[#M12W4D26 - Downstream saturation|Downstream saturation]]
+2. [[#M12W4D26 - Rate limiting and admission control|Rate limiting and admission control]]
+3. [[#M12W4D26 - Retry amplification|Retry amplification]]
 
-# M12 W4 D26 - Downstream saturation
+# M12W4D26 - Downstream saturation
 
 1. **Symptom:** Worker CPU is low, but queue age and database latency are rising. Workers may be waiting for a dependency rather than doing CPU-intensive work.
 2. **Example:** Scaling four workers to eight when PostgreSQL is already saturated can worsen contention without increasing throughput.
@@ -226,11 +226,11 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 
 ## Related knowledge
 
-1. [[#M12 W2 D13 - Backpressure|Backpressure]]
-2. [[#M12 W4 D26 - Rate limiting and admission control|Rate limiting and admission control]]
-3. [[#M12 W4 D26 - Database transactions and conditional debit|Database transactions and conditional debit]]
+1. [[#M12W2D13 - Backpressure|Backpressure]]
+2. [[#M12W4D26 - Rate limiting and admission control|Rate limiting and admission control]]
+3. [[#M12W4D26 - Database transactions and conditional debit|Database transactions and conditional debit]]
 
-# M12 W4 D26 - Rate limiting and admission control
+# M12W4D26 - Rate limiting and admission control
 
 1. **Rate limiting:** Bounds accepted work per unit of time.
 2. **Admission control:** Decides which work may enter when capacity is limited.
@@ -240,11 +240,11 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 
 ## Related knowledge
 
-1. [[#M12 W2 D13 - Backpressure|Backpressure]]
-2. [[#M12 W4 D26 - Downstream saturation|Downstream saturation]]
-3. [[#M12 W4 D26 - Retry amplification|Retry amplification]]
+1. [[#M12W2D13 - Backpressure|Backpressure]]
+2. [[#M12W4D26 - Downstream saturation|Downstream saturation]]
+3. [[#M12W4D26 - Retry amplification|Retry amplification]]
 
-# M12 W4 D26 - Retry amplification
+# M12W4D26 - Retry amplification
 
 1. **Problem:** Retries add traffic. One original request and three retries create up to four attempts.
 2. **Failure mode:** Overloaded dependencies can suffer a feedback loop where immediate retries make an outage worse.
@@ -253,14 +253,14 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
    2. Jitter spreads retry times across clients to prevent a thundering herd.
    3. Bound attempts and total time.
    4. Retry only when the operation can safely be repeated.
-4. **Related:** [[#M12 W2 D13 - Backpressure|Backpressure]] controls how work reaches a capacity boundary.
+4. **Related:** [[#M12W2D13 - Backpressure|Backpressure]] controls how work reaches a capacity boundary.
 
 ## Related knowledge
 
-1. [[#M12 W2 D13 - Backpressure|Backpressure]]
-2. [[#M12 W4 D26 - Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
+1. [[#M12W2D13 - Backpressure|Backpressure]]
+2. [[#M12W4D26 - Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
 
-# M12 W4 D26 - Ambiguous outcomes and idempotency
+# M12W4D26 - Ambiguous outcomes and idempotency
 
 1. **Problem:** A timeout does not establish that an operation failed.
 2. **Example:** A payment service commits the transaction but its response is lost. The caller does not know whether the payment happened.
@@ -271,15 +271,15 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
 4. **Limits:**
    1. Two payments with the same amount can be different logical operations.
    2. A separate check for a missing key is insufficient when two workers race.
-5. **Related:** [[#M12 W2 D13 - Context mapping|Contracts across bounded contexts]].
+5. **Related:** [[#M12W2D13 - Context mapping|Contracts across bounded contexts]].
 
 ## Related knowledge
 
-1. [[#M12 W4 D26 - Retry amplification|Retry amplification]]
-2. [[#M12 W4 D26 - Database transactions and conditional debit|Database transactions and conditional debit]]
-3. [[#M12 W2 D13 - Context mapping|Context mapping]]
+1. [[#M12W4D26 - Retry amplification|Retry amplification]]
+2. [[#M12W4D26 - Database transactions and conditional debit|Database transactions and conditional debit]]
+3. [[#M12W2D13 - Context mapping|Context mapping]]
 
-# M12 W4 D26 - Database transactions and conditional debit
+# M12W4D26 - Database transactions and conditional debit
 
 1. **Problem:** An account has Rp100,000. Two requests concurrently try to debit Rp80,000 each. An uncoordinated read and later write can produce concurrent-update anomalies.
 2. **Pessimistic locking:**
@@ -298,10 +298,10 @@ tags: [software-engineering, backend, distributed-systems, databases, performanc
    1. The first debit succeeds, leaving Rp20,000.
    2. If the account exists, the competing debit affects zero rows: do not proceed.
 4. **Limit:** A real transfer also needs debit, credit, and ledger records to remain consistent within a transaction. A conditional update alone is not a complete payment protocol.
-5. **Related:** [[#M12 W2 D13 - Bounded contexts|Ledger ownership and bounded contexts]] and [[#M12 W4 D26 - Ambiguous outcomes and idempotency|Idempotency]].
+5. **Related:** [[#M12W2D13 - Bounded contexts|Ledger ownership and bounded contexts]] and [[#M12W4D26 - Ambiguous outcomes and idempotency|Idempotency]].
 
 ## Related knowledge
 
-1. [[#M12 W4 D26 - Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
-2. [[#M12 W2 D13 - Bounded contexts|Bounded contexts]]
-3. [[#M12 W4 D26 - Downstream saturation|Downstream saturation]]
+1. [[#M12W4D26 - Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
+2. [[#M12W2D13 - Bounded contexts|Bounded contexts]]
+3. [[#M12W4D26 - Downstream saturation|Downstream saturation]]
