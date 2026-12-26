@@ -135,3 +135,8 @@ gRPC is one option for synchronous calls, not a DDD requirement. Events can be a
 ## Reading source
 
 Vlad Khononov, [*Learning Domain-Driven Design*, Strategic Design](https://www.oreilly.com/library/view/learning-domain-driven-design/9781098100124/part01.html), O’Reilly, chapters 1–4.
+
+## Related knowledge
+
+- [[backend-database-transactions|Database transactions and money invariants]]
+- [[backend-distributed-reliability|Distributed reliability and idempotency]]
