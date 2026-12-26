@@ -1,17 +1,25 @@
 ---
-type: framework
-series: ddd-strategic-design
-tags: [software-engineering, domain-driven-design]
+title: Backend / DDIA
+type: knowledge-garden
+tags: [software-engineering, backend, distributed-systems, databases, performance, reliability, domain-driven-design]
 ---
+
+**Backend / DDIA — knowledge garden**
+
+1. Each top-level heading represents one concept; the outline is the knowledge index.
+2. Dates use M = calendar month, W = seven-day week within the month, D = day of month. The ISO date records when a note was first added, not a claim of certified mastery.
+3. Related concepts use intra-note Obsidian links. Examples are fictional and intended to explain the technical reasoning.
 
 # Domain-Driven Design: Strategic Design
 
+**Added:** M12 / W2 / D13 · 2026-12-13
+
 1. **Mental model:** Decide what gives the business an edge, agree on what words mean, give each model a boundary, then make the relationships between those models explicit.
 
-2. [Analyzing business domains](#Analyzing%20business%20domains)
-3. [Ubiquitous language](#Ubiquitous%20language)
-4. [Bounded contexts](#Bounded%20contexts)
-5. [Context mapping](#Context%20mapping)
+2. [Analyzing business domains](#analyzing-business-domains)
+3. [Ubiquitous language](#ubiquitous-language)
+4. [Bounded contexts](#bounded-contexts)
+5. [Context mapping](#context-mapping)
 
 ## One QRIS payment, four lenses
 
@@ -22,20 +30,29 @@ tags: [software-engineering, domain-driven-design]
 5. A successful payment does not, by itself, mean the merchant has already received the funds.
 6. This is an illustrative example, not a description of a real payment system.
 
-## Analyzing business domains
+## Related knowledge
+
+1. [[#Analyzing business domains|Analyzing business domains]]
+2. [[#Ubiquitous language|Ubiquitous language]]
+3. [[#Bounded contexts|Bounded contexts]]
+4. [[#Context mapping|Context mapping]]
+
+# Analyzing business domains
+
+**Added:** M12 / W2 / D13 · 2026-12-13
 
 #ddd/subdomains
 
-### Idea
+## Idea
 
 1. Classify a **business capability**, not a service or library.
 2. Ask: *If everyone bought the same off-the-shelf solution for this, what edge would we lose?*
 
-### When it helps
+## When it helps
 
 1. Use this when deciding what deserves custom modeling and engineering, where a simple workflow is enough, and what you can buy or integrate.
 
-### Example: a fictional e-wallet
+## Example: a fictional e-wallet
 
 | Subdomain | Decision rule | In this business |
 | --- | --- | --- |
@@ -43,7 +60,7 @@ tags: [software-engineering, domain-driven-design]
 | **Supporting** | Needed to run the business, but not what makes customers choose it. Keep it as simple as the business allows. | Merchant onboarding and routine transaction support, such as tracing a payment for customer service. |
 | **Generic** | A widely solved problem. Adopt standard solutions when they meet the requirements. | Standard identity/authentication (OTP, OAuth-based integrations), push delivery, and commodity bank connectivity through a gateway. OTP and OAuth are mechanisms, not subdomains by themselves. |
 
-### Limits
+## Limits
 
 1. Mission-critical is not the same as core.
 2. A basic ledger can be generic or supporting in another business; bank connectivity may become core if routing or coverage creates the edge.
@@ -54,21 +71,28 @@ tags: [software-engineering, domain-driven-design]
 
 [Source: Khononov, chapter 1](https://www.oreilly.com/library/view/learning-domain-driven-design/9781098100124/ch01.html)
 
-## Ubiquitous language
+## Related knowledge
+
+1. [[#Bounded contexts|Bounded contexts]]
+2. [[#Domain-Driven Design: Strategic Design|Domain-Driven Design: Strategic Design]]
+
+# Ubiquitous language
+
+**Added:** M12 / W2 / D13 · 2026-12-13
 
 #ddd/ubiquitous-language #payments
 
-### Idea
+## Idea
 
 1. Build a shared language with domain experts and use it in conversations, specs, tests, and code.
 2. Pronounced roughly **yoo-BIK-wih-tuhs**: used throughout a given context.
 
-### When it helps
+## When it helps
 
 1. Use it when a word like “transaction,” “account,” or “success” leaves people with different expectations.
 2. Start with a real scenario and ask what changed, for whom, and when.
 
-### Example: don't name every operation `transfer`
+## Example: don't name every operation `transfer`
 
 | Term                      | Meaning in this example                                                                                                                                           |     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
@@ -81,7 +105,7 @@ tags: [software-engineering, domain-driven-design]
 
 1. Instead of “the transaction succeeded,” say “the payment was captured; merchant payout is pending.” That tells Support what to explain and Engineering which state to inspect.
 
-### Limits
+## Limits
 
 1. Don't impose one vocabulary across the whole company.
 2. Agree on meanings **within** a context.
@@ -91,16 +115,23 @@ tags: [software-engineering, domain-driven-design]
 
 [Source: Khononov, chapter 2](https://www.oreilly.com/library/view/learning-domain-driven-design/9781098100124/ch02.html)
 
-## Bounded contexts
+## Related knowledge
+
+1. [[#Bounded contexts|Bounded contexts]]
+2. [[#Context mapping|Context mapping]]
+
+# Bounded contexts
+
+**Added:** M12 / W2 / D13 · 2026-12-13
 
 #ddd/bounded-contexts
 
-### Idea
+## Idea
 
 1. A bounded context is where a model and its language are valid.
 2. Split when the rules, meanings, or ownership diverge, not just because a shared `User` or `Account` struct is getting long.
 
-### Example: four models instead of one universal account
+## Example: four models instead of one universal account
 
 | Context | Owns | Does not need to own |
 | --- | --- | --- |
@@ -114,7 +145,7 @@ tags: [software-engineering, domain-driven-design]
 3. The fee is illustrative, not a published QRIS tariff.
 4. See [Bank Indonesia's QRIS guidance](https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/QRIS/default.aspx).
 
-### Limits
+## Limits
 
 1. A subdomain describes business work; a bounded context is a modeling decision.
 2. The two aren't automatically 1:1.
@@ -125,17 +156,25 @@ tags: [software-engineering, domain-driven-design]
 
 [Source: Khononov, chapter 3](https://www.oreilly.com/library/view/learning-domain-driven-design/9781098100124/ch03.html)
 
-## Context mapping
+## Related knowledge
+
+1. [[#Ubiquitous language|Ubiquitous language]]
+2. [[#Context mapping|Context mapping]]
+3. [[#Database transactions and conditional debit|Database transactions and conditional debit]]
+
+# Context mapping
+
+**Added:** M12 / W2 / D13 · 2026-12-13
 
 #ddd/context-mapping
 
-### Idea
+## Idea
 
 1. Once models have boundaries, map how they work together.
 2. For each link, name the upstream provider, downstream consumer, contract, and owner of any translation.
 3. The dependency matters more than the choice of protocol.
 
-### Example: contracts around a payment
+## Example: contracts around a payment
 
 | Upstream publishes or serves | Downstream depends on it | What crosses, and why |
 | --- | --- | --- |
@@ -148,7 +187,7 @@ tags: [software-engineering, domain-driven-design]
 2. Do not centralize every workflow in one service.
 3. Agree on compatibility, retries, and error meanings up front.
 
-### Limits
+## Limits
 
 1. gRPC is one option for synchronous calls, not a DDD requirement.
 2. Events can be a better fit when the consumer can act later, but then you must account for duplicates, delays, and reconciliation.
@@ -164,5 +203,125 @@ tags: [software-engineering, domain-driven-design]
 
 ## Related knowledge
 
-1. [[backend-distributed-systems#Database transactions and conditional debit|Database transactions and money invariants]]
-2. [[backend-distributed-systems#Ambiguous outcomes and idempotency|Distributed reliability and idempotency]]
+1. [[#Bounded contexts|Bounded contexts]]
+2. [[#Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
+
+# Backpressure
+
+**Added:** M12 / W2 / D13 · 2026-12-13; updated M12 / W4 / D26 · 2026-12-26
+
+1. **Idea:** Signal to upstream producers that downstream cannot keep up.
+2. **Example:** 1,200 jobs arrive per second; workers complete 1,000. The backlog grows by 200 jobs per second.
+3. **Handling:**
+   1. Bound the queue and measure the age of the oldest job.
+   2. Slow the producer when capacity runs low.
+   3. If the producer cannot slow down, explicitly reject, defer, or degrade work.
+4. **Limit:** A larger queue absorbs a short burst, not a sustained capacity gap.
+
+## Related knowledge
+
+1. [[#Downstream saturation|Downstream saturation]]
+2. [[#Rate limiting and admission control|Rate limiting and admission control]]
+3. [[#Retry amplification|Retry amplification]]
+
+# Downstream saturation
+
+**Added:** M12 / W4 / D26 · 2026-12-26
+
+1. **Symptom:** Worker CPU is low, but queue age and database latency are rising. Workers may be waiting for a dependency rather than doing CPU-intensive work.
+2. **Example:** Scaling four workers to eight when PostgreSQL is already saturated can worsen contention without increasing throughput.
+3. **Handling:**
+   1. Limit concurrent queries and investigate slow queries or lock waits.
+   2. Measure active connections, pool wait time, database CPU and I/O before increasing the pool size.
+   3. Optimize the bottleneck or increase the dependency's capacity when justified.
+4. **Limit:** A connection pool is a capacity boundary, not an automatic throughput improvement. Sustained overload requires reducing admitted work or increasing capacity.
+
+## Related knowledge
+
+1. [[#Backpressure|Backpressure]]
+2. [[#Rate limiting and admission control|Rate limiting and admission control]]
+3. [[#Database transactions and conditional debit|Database transactions and conditional debit]]
+
+# Rate limiting and admission control
+
+**Added:** M12 / W4 / D26 · 2026-12-26
+
+1. **Rate limiting:** Bounds accepted work per unit of time.
+2. **Admission control:** Decides which work may enter when capacity is limited.
+3. **Backpressure:** Communicates downstream capacity constraints so upstream can slow down.
+4. **Example:** Keep checkout available and defer expensive background reports during overload.
+5. **Distinction:** A service-level objective defines desired reliability or latency; request priority is a separate policy informed by those objectives.
+
+## Related knowledge
+
+1. [[#Backpressure|Backpressure]]
+2. [[#Downstream saturation|Downstream saturation]]
+3. [[#Retry amplification|Retry amplification]]
+
+# Retry amplification
+
+**Added:** M12 / W4 / D26 · 2026-12-26
+
+1. **Problem:** Retries add traffic. One original request and three retries create up to four attempts.
+2. **Failure mode:** Overloaded dependencies can suffer a feedback loop where immediate retries make an outage worse.
+3. **Handling:**
+   1. Exponential backoff increases the delay between attempts.
+   2. Jitter spreads retry times across clients to prevent a thundering herd.
+   3. Bound attempts and total time.
+   4. Retry only when the operation can safely be repeated.
+4. **Related:** [[#Backpressure|Backpressure]] controls how work reaches a capacity boundary.
+
+## Related knowledge
+
+1. [[#Backpressure|Backpressure]]
+2. [[#Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
+
+# Ambiguous outcomes and idempotency
+
+**Added:** M12 / W4 / D26 · 2026-12-26
+
+1. **Problem:** A timeout does not establish that an operation failed.
+2. **Example:** A payment service commits the transaction but its response is lost. The caller does not know whether the payment happened.
+3. **Handling:**
+   1. Use the same idempotency key for retries of one logical operation.
+   2. If the operation already succeeded, return its recorded result rather than applying the business effect again.
+   3. Persist the result consistently with the business effect.
+4. **Limits:**
+   1. Two payments with the same amount can be different logical operations.
+   2. A separate check for a missing key is insufficient when two workers race.
+5. **Related:** [[#Context mapping|Contracts across bounded contexts]].
+
+## Related knowledge
+
+1. [[#Retry amplification|Retry amplification]]
+2. [[#Database transactions and conditional debit|Database transactions and conditional debit]]
+3. [[#Context mapping|Context mapping]]
+
+# Database transactions and conditional debit
+
+**Added:** M12 / W4 / D26 · 2026-12-26
+
+1. **Problem:** An account has Rp100,000. Two requests concurrently try to debit Rp80,000 each. An uncoordinated read and later write can produce concurrent-update anomalies.
+2. **Pessimistic locking:**
+   1. Lock the account row using `SELECT ... FOR UPDATE` inside the transaction.
+   2. Check the balance and debit if sufficient.
+   3. Under PostgreSQL READ COMMITTED, the competing transaction waits for the lock and sees the remaining Rp20,000 after the first commits.
+3. **Atomic conditional update:** Combine the check and modification into one statement:
+
+   ```sql
+   UPDATE accounts
+   SET balance = balance - 80000
+   WHERE account_id = :account_id
+     AND balance >= 80000;
+   ```
+
+   1. The first debit succeeds, leaving Rp20,000.
+   2. If the account exists, the competing debit affects zero rows: do not proceed.
+4. **Limit:** A real transfer also needs debit, credit, and ledger records to remain consistent within a transaction. A conditional update alone is not a complete payment protocol.
+5. **Related:** [[#Bounded contexts|Ledger ownership and bounded contexts]] and [[#Ambiguous outcomes and idempotency|Idempotency]].
+
+## Related knowledge
+
+1. [[#Ambiguous outcomes and idempotency|Ambiguous outcomes and idempotency]]
+2. [[#Bounded contexts|Bounded contexts]]
+3. [[#Downstream saturation|Downstream saturation]]
